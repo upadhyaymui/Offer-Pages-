@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers</title>
   <title>Offers</title>
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,51 +14,86 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <div id="offers-app">
-    <!-- Header -->
-    <header class="header">
-      <h1 class="header-title">Offers</h1>
-      <div class="header-subtitle">Discover our latest deals and exclusive packages</div>
-    </header>
 
-    <!-- Hero / Banner Area -->
-    <section class="hero mb-4">
-      <h2 class="h4 mb-2">Handpicked for You</h2>
-      <p class="mb-0">Browse our curated offers and book your next adventure at unbeatable prices.</p>
-    </section>
+  <!-- Main Banner Parallax Carousel (Static HTML with <picture> and fallback) -->
+  <section class="banner-carousel">
+    <div class="owl-carousel owl-theme">
+      <!-- Banner 1 -->
+      <div class="banner-item" aria-label="Banner 1" role="group">
+        <div class="banner-bg p-0 position-relative">
+          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
+            <picture class="responsive-image w-100 h-100 d-block">
+              <source media="(min-width: 768px)" srcset="assets/images/banner1-desktop.webp" type="image/webp">
+              <source media="(max-width: 767px)" srcset="assets/images/banner1-mobile.webp" type="image/webp">
+              <source media="(min-width: 768px)" srcset="assets/images/banner1-desktop.jpg" type="image/jpeg">
+              <source media="(max-width: 767px)" srcset="assets/images/banner1-mobile.jpg" type="image/jpeg">
+              <img src="assets/images/banner1-desktop.jpg" alt="Offers unite us all!" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Offers unite us all!</h2><p>Up to ₹6,000 off on your favourite bank.</p></div>');">
+            </picture>
 
-    <!-- Offers Carousel -->
-    <section class="container">
-      <div class="owl-carousel offers-carousel">
-        <!-- Offer cards rendered by Vue -->
-        <div class="item" v-for="offer in offers" :key="offer.id">
-          <div class="offer-card h-100 d-flex flex-column">
-            <!-- Replace image src with your own in assets/images/ -->
-            <img class="offer-img" :src="offer.image" :alt="offer.title + ' image'">
-            <div class="offer-body">
-              <div class="offer-title">{{ offer.title }}</div>
-              <div class="offer-desc">{{ offer.desc }}</div>
-              <div class="offer-badge">{{ offer.badge }} &bull; {{ offer.price }}</div>
-              <button class="btn btn-primary offer-cta mt-2" tabindex="0">Book Now</button>
+            <div class="banner-content text-white">
+              <h1 class="display-5 fw-bold mb-3">Offers unite us all!</h1>
+              <div class="lead mb-2">Up to ₹6,000 off on your favourite bank.</div>
+              <div class="mb-3">Extra Reward Points</div>
+              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
+              <div class="small mt-2">T&amp;C Apply</div>
             </div>
-          </div>
+          </a>
         </div>
-        <!-- Add more offers in main.js -->
       </div>
-      <!-- Carousel Controls & See All -->
-      <div class="carousel-controls mt-3">
-        <!-- Owl Carousel nav will be injected here -->
-        <button class="see-all-btn" @click="seeAll" tabindex="0">See All</button>
-      </div>
-    </section>
-  </div>
+      <!-- Banner 2 -->
+      <div class="banner-item" aria-label="Banner 2" role="group">
+        <div class="banner-bg p-0 position-relative">
+          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
+            <picture class="responsive-image w-100 h-100 d-block">
+              <source media="(min-width: 768px)" srcset="assets/images/banner2-desktop.webp" type="image/webp">
+              <source media="(max-width: 767px)" srcset="assets/images/banner2-mobile.webp" type="image/webp">
+              <source media="(min-width: 768px)" srcset="assets/images/banner2-desktop.jpg" type="image/jpeg">
+              <source media="(max-width: 767px)" srcset="assets/images/banner2-mobile.jpg" type="image/jpeg">
+              <img src="assets/images/banner2-desktop.jpg" alt="Travel &amp; Save Big!" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Travel &amp; Save Big!</h2><p>Book now and get exclusive deals.</p></div>');">
+            </picture>
 
+            <div class="banner-content text-white">
+              <h1 class="display-5 fw-bold mb-3">Travel &amp; Save Big!</h1>
+              <div class="lead mb-2">Book now and get exclusive deals.</div>
+              <div class="mb-3">Extra Reward Points</div>
+              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
+              <div class="small mt-2">T&amp;C Apply</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <!-- Banner 3 (No image fallback) -->
+      <div class="banner-item" aria-label="Banner 3" role="group">
+        <div class="banner-bg p-0 position-relative">
+          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
+            <picture class="responsive-image w-100 h-100 d-block">
+              <source media="(min-width: 768px)" srcset="assets/images/banner3-desktop.webp" type="image/webp">
+              <source media="(max-width: 767px)" srcset="assets/images/banner3-mobile.webp" type="image/webp">
+              <source media="(min-width: 768px)" srcset="assets/images/banner3-desktop.jpg" type="image/jpeg">
+              <source media="(max-width: 767px)" srcset="assets/images/banner3-mobile.jpg" type="image/jpeg">
+              <img src="assets/images/banner3-desktop.jpg" alt="Special Festival Offer" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Special Festival Offer</h2><p>Celebrate with extra savings!</p></div>');">
+            </picture>
+
+            <div class="banner-content text-white d-flex flex-column align-items-center justify-content-center h-100">
+              <h1 class="display-5 fw-bold mb-3">Special Festival Offer</h1>
+              <div class="lead mb-2">Celebrate with extra savings!</div>
+              <div class="mb-3">Extra Reward Points</div>
+              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
+              <div class="small mt-2">T&amp;C Apply</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- jQuery (required for Owl Carousel) -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <!-- Owl Carousel 2 JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
   <!-- Vue 3 -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- Banner Parallax JS -->
+  <script src="assets/js/banner.js"></script>
   <!-- Site JS -->
   <script src="assets/js/main.js"></script>
 </body>

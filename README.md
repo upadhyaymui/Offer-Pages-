@@ -91,3 +91,98 @@ IMPLEMENTATION NOTES:
 - If any file cannot be deleted due to permissions, report the filename and continue.
 
 ///
+
+TASK: Build a responsive parallax banner carousel (like the provided reference image) using Bootstrap 5, Owl Carousel, and Vue.js.
+
+PROJECT CONTEXT:
+We are working on the "Offers Page" project inside `/offers-page/`.
+Create a new section for the **main banner slider** at the top of the page.
+
+DESIGN & FUNCTIONAL REQUIREMENTS:
+1. Build a full-width banner carousel with a parallax effect on scroll and slide change.
+2. Scroll arrows (Prev/Next) appear **only on hover** for desktop.
+3. Add **dot indicators** at the bottom to show total slides; the active slide should have a filled dot.  
+   - Clicking on a dot should navigate to that specific slide.
+4. Show a **progress bar** or “total banners available” indicator below dots.
+5. Banner **content (H1 text, subtitle, button text/link)** must load dynamically via Vue.js (simulate CMS integration using JSON array).
+6. Users can manually control slides using:
+   - Navigation arrows (desktop)
+   - Swipe gestures (mobile/tablet)
+7. When an image for a banner is **missing**, display a **gradient background color** with **centered fallback text** (“Image not available”).
+8. The banner must be **fully responsive**:
+   - Desktop: full parallax view
+   - Tablet: cropped parallax with visible text area
+   - Mobile: simplified vertical layout with text overlay
+9. Ensure text is always readable (add gradient overlay if needed).
+10. Implement **smooth parallax effect** using CSS + JS (background moves slightly slower than foreground content).
+11. Include accessibility:
+   - Alt text on images
+   - Keyboard focus for navigation arrows
+   - ARIA roles for carousel & slides
+12. Use placeholder content for now:
+   - 3 banners with different images (add from `/assets/images/banner1.jpg`, `banner2.jpg`, `banner3.jpg`).
+   - Example H1: “Offers unite us all!”, “Up to ₹6,000 off on your favourite bank.”
+   - Subtitle: “Extra Reward Points”
+   - CTA: “Know More” (button)
+
+TECH STACK:
+- Bootstrap 5 (CDN)
+- Owl Carousel 2 (CDN)
+- Vue.js 3 (CDN)
+- jQuery (CDN)
+- Custom CSS for parallax & animations in `assets/css/styles.css`
+- JS initialization in `assets/js/banner.js`
+
+FILE STRUCTURE (inside /offers-page/):
+/assets/css/styles.css
+/assets/js/banner.js
+/assets/images/banner1.jpg
+/assets/images/banner2.jpg
+/assets/images/banner3.jpg
+
+IMPLEMENTATION DETAILS:
+✅ Use Owl Carousel’s `animateOut`, `animateIn` for slide transitions.
+✅ Arrows should fade in/out on hover (`opacity: 0 → 1` with CSS transition).
+✅ Progress bar width should animate as the carousel auto-slides.
+✅ Use CSS `background-attachment: fixed` for parallax (desktop) and JS fallback for mobile.
+✅ When an image is missing, use `.no-img` class with gradient background and centered text.
+
+HTML STRUCTURE (to be placed in index.html):
+<section id="mainBanner" class="banner-section" v-cloak>
+  <div class="owl-carousel owl-theme" ref="bannerCarousel">
+    <div class="banner-item" v-for="(banner, i) in banners" :key="i">
+      <div class="banner-bg" :style="getBackgroundStyle(banner.image)">
+        <div class="banner-overlay"></div>
+        <div class="banner-content container text-white">
+          <h1 v-html="banner.title"></h1>
+          <p class="lead" v-if="banner.subtitle">{{ banner.subtitle }}</p>
+          <button v-if="banner.cta" class="btn btn-light btn-lg mt-3">{{ banner.cta }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+JS (banner.js):
+- Initialize Vue with banner data
+- Load Owl Carousel after mount
+- Manage dots, arrows, progress bar
+- Add scroll listener for parallax movement
+- Fallback handling for missing images
+
+CSS (styles.css):
+- Fullscreen banner
+- Parallax movement
+- Gradient overlays
+- Responsive font sizes and spacing
+- Hover animations for arrows
+
+EXPECTED OUTPUT:
+✅ Fully functional parallax banner carousel
+✅ Responsive on all devices
+✅ Arrows visible only on hover
+✅ CMS-ready dynamic content
+✅ Fallback view when no image
+✅ Smooth transitions and beautiful modern design
+NEXT STEP: Create all required HTML, CSS, and JS files for this banner section based on the above specification. 
+Ensure it integrates seamlessly with the existing `/offers-page/` project structure.

@@ -1,1 +1,182 @@
+/* Parallax Banner Carousel Styles (Static HTML) */
+.banner-carousel {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: hidden;
+  min-height: 100vh;
+  background: #222;
+  z-index: 2;
+}
+.banner-item {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.banner-bg {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: background-position 0.5s cubic-bezier(.4,0,.2,1);
+}
+@media (max-width: 991.98px) {
+  .banner-bg {
+    background-attachment: scroll;
+  }
+}
+.banner-bg.no-img {
+  background: linear-gradient(120deg, #ff6f61, #ffb347);
+  color: #fff;
+}
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.15) 100%);
+  opacity: 0.4;
+  z-index: 1;
+}
+.banner-content {
+  position: absolute;
+  top: 20vh;
+  left: 10vw;
+  z-index: 2;
+  text-align: left;
+  max-width: 600px;
+  padding: 2.5rem 2rem 2.5rem 2rem;
+  background: none;
+}
+.banner-content .btn {
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: background 0.18s, color 0.18s;
+}
+.banner-content .btn:hover, .banner-content .btn:focus {
+  background: #0d6efd;
+  color: #fff;
+}
+.fallback-text {
+  display: block;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 2rem 0 1rem 0;
+}
+/* Owl Carousel Customizations */
+.banner-carousel .owl-carousel {
+  width: 100vw;
+}
+.banner-carousel .owl-dots {
+  position: absolute;
+  left: 0; right: 0; bottom: 2.5rem;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+.banner-carousel .owl-dot {
+  width: 16px;
+  height: 16px;
+  margin: 0 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: 2px solid #fff;
+  transition: background 0.2s, border 0.2s;
+  outline: none;
+}
+.banner-carousel .owl-dot.active, .banner-carousel .owl-dot:focus {
+  background: #fff;
+  border-color: #fff;
+}
+.banner-carousel .owl-dot:focus {
+  box-shadow: 0 0 0 2px #0d6efd;
+}
+.banner-carousel .owl-nav {
+  pointer-events: none;
+}
+.banner-carousel .owl-nav button {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  background: rgba(0,0,0,0.45) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+  outline: none;
+}
+.banner-carousel .owl-nav button.owl-prev { left: 2.5vw; }
+.banner-carousel .owl-nav button.owl-next { right: 2.5vw; }
+.banner-carousel .owl-carousel:hover .owl-nav button {
+  opacity: 1;
+  pointer-events: auto;
+}
+.banner-carousel .owl-nav button:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Responsive Styles */
+@media (max-width: 991.98px) {
+  .banner-carousel, .banner-bg, .banner-item {
+    min-height: 60vh;
+    height: 60vh;
+  }
+  .banner-content {
+    top: 10vh;
+    left: 5vw;
+    max-width: 90vw;
+    padding: 1.5rem 1rem 1.5rem 1rem;
+  }
+  .banner-content h1 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .banner-carousel, .banner-bg, .banner-item {
+    min-height: 40vh;
+    height: 40vh;
+  }
+  .banner-content {
+    position: static;
+    top: auto;
+    left: auto;
+    max-width: 100vw;
+    text-align: center;
+    padding: 1rem 0.5rem 1rem 0.5rem;
+    background: none;
+  }
+  .banner-content h1 {
+    font-size: 1.1rem;
+  }
+  .banner-content .lead {
+    font-size: 1rem;
+  }
+  .banner-carousel .owl-nav button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem !important;
+  }
+}
+/* End Parallax Banner Styles */
 
