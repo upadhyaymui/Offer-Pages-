@@ -1,0 +1,596 @@
+<div class="card_box">
+    <div class="top_block">
+        <div class="img_slider owl-carousel">
+            <div v-for="pic in pkgData.packageDetail.tcilHolidayPhotoVideoSrp" class="img_box item">
+                <img class="testtt" :src="getImages(pic)" :alt="pic.altTag" />
+                <!-- baseImageURL/holidays/pic.packageId/photos/pic.path -->
+            </div>
+        </div>
+        <div class="over_img">
+            <!-- MOST BOOKED -->
+            <div class="left_strip Most-Booked"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Most Booked') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Most-Booked.svg" alt="" />
+                <span>Most Booked</span>
+            </div>
+
+            <!-- RECOMMENDED -->
+            <div class="left_strip Most-Booked"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Recommended') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Most-Booked.svg" alt="" />
+                <span>Recommended</span>
+            </div>
+
+            <!-- HONEYMOON SPECIAL -->
+            <div class="left_strip Honeymoon-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Honeymoon Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Honeymoon-Special.svg" alt="" />
+                <span>Honeymoon Special</span>
+            </div>
+
+            <!-- ONLINE EXCLUSIVE -->
+            <div class="left_strip Online-Exclusive"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Online Exclusive') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Online-Exclusive.svg" alt="" />
+                <span>Online Exclusive</span>
+            </div>
+
+            <!-- DEAL AVAILABLE -->
+            <div class="left_strip Deal-Available" v-if="pkgData.packageDetail.offers"
+                :title="pkgData.packageDetail.offers">
+                <img src="/images/tcHolidays/SRP-Tags/Deal-Available.svg" alt="" />
+                <span>Deal Available</span>
+            </div>
+
+            <!-- FESTIVE TAGS -->
+            <div class="left_strip Xmas-New-Year-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Xmas & New Year Departures') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Xmas-New-Year-Special.svg" alt="" />
+                <span>Xmas & New Year Departures</span>
+            </div>
+
+            <div class="left_strip Diwali-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Diwali Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Diwali-Special.svg" alt="" />
+                <span>Diwali Special</span>
+            </div>
+
+            <div class="left_strip Durga-Puja-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Durga Puja Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Durga-Puja-Special.svg" alt="" />
+                <span>Durga Puja Special</span>
+            </div>
+
+            <!-- SPECIALS -->
+            <div class="left_strip Long-Weekend-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Long Weekend Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Long-Weekend-Special.svg" alt="" />
+                <span>Long Weekend Special</span>
+            </div>
+
+            <div class="left_strip Trending-Now"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Trending Now') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Trending-Now.svg" alt="" />
+                <span>Trending Now</span>
+            </div>
+
+            <div class="left_strip Luxury-Escape"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Luxury Escape') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Luxury-Escape.svg" alt="" />
+                <span>Luxury Escape</span>
+            </div>
+
+            <div class="left_strip Budget-Friendly"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Budget Friendly') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Budget-Friendly.svg" alt="" />
+                <span>Budget Friendly</span>
+            </div>
+
+            <div class="left_strip Last-Minute-Deal"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Last Minute Deal') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Last-Minute-Deal.svg" alt="" />
+                <span>Last Minute Deal</span>
+            </div>
+
+            <div class="left_strip Festive-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Festive Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Festive-Special.svg" alt="" />
+                <span>Festive Special</span>
+            </div>
+
+            <div class="left_strip Responsible-Holiday"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Responsible Holiday') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Responsible-Holiday.svg" alt="" />
+                <span>Responsible Holiday</span>
+            </div>
+
+            <div class="left_strip Villa-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Villa Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Villa-Special.svg" alt="" />
+                <span>Villa Special</span>
+            </div>
+
+            <div class="left_strip Split-Stay"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Split Stay') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Split-Stay.svg" alt="" />
+                <span>Split Stay</span>
+            </div>
+
+            <div class="left_strip Buy1-Get1-Free"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Buy 1 Get 1 Free') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Buy1-Get1-Free.svg" alt="" />
+                <span>Buy 1 Get 1 Free</span>
+            </div>
+
+            <div class="left_strip Limited-Period-Offer"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Limited Period Offer') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Limited-Period-Offer.svg" alt="" />
+                <span>Limited Period Offer</span>
+            </div>
+
+            <div class="left_strip Janmashti-Special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Janmashtami Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Janmashtami-Special.svg" alt="" />
+                <span>Janmashtami Special</span>
+            </div>
+
+            <div class="left_strip Cruise-Stay-Free"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Cruise Stay Free') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Cruise-Stay-Free.svg" alt="" />
+                <span>Cruise Stay Free</span>
+            </div>
+
+            <div class="left_strip Van-tours"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Van Tours') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Van-Tours.svg" alt="" />
+                <span>Van Tours</span>
+            </div>
+
+            <div class="left_strip holiday-pe-holiday-free"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Holiday Pe Holiday Free') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Holiday-Pe-Holiday-Free.svg" alt="" />
+                <span>Holiday Pe Holiday Free</span>
+            </div>
+
+            <div class="left_strip diwali-xmas-special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Diwali & Xmas Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Diwali-Xmas-Special.svg" alt="" />
+                <span>Diwali & Xmas Special</span>
+            </div>
+
+            <div class="left_strip xmas-special"
+                v-if="(pkgData.packageDetail.isTcilRecomended == 'Xmas Special') && !(pkgData.packageDetail.offers)">
+                <img src="/images/tcHolidays/SRP-Tags/Xmas-Special.svg" alt="" />
+                <span>Xmas Special</span>
+            </div>
+
+            <!-- WISHLIST -->
+            <div class="wishlist" v-if="loggedInDetails?.user != 'Staff'"
+                @click="wishlistSrp(pkgData.packageDetail.isWishlist,pkgData.packageDetail.packageId)">
+                <div class="wishlist-btn">
+                    <i :class="pkgData.packageDetail.isWishlist ? 'icon-svg-favorite-solid' : 'icon-svg-favorite'"></i>
+                </div>
+            </div>
+
+            <!-- RATINGS -->
+            <div class="ratings" v-if="pkgData.packageDetail.rating && onBehalf === 'true'">
+                <img src="/images/tcHolidays/srp/star.svg" alt="" />
+                <span>{{pkgData.packageDetail.rating}}</span>
+                <span v-if="pkgData.packageDetail.noOfCustomers">
+                    ({{formatNumber(pkgData.packageDetail.noOfCustomers)}})
+                </span>
+            </div>
+        </div>
+
+        <div class="compare">
+            <div class="form-check">
+                <input class="form-check-input addTo_Compare" type="checkbox" value="" id="addToCompare01" />
+                <label class="form-check-label" for="addToCompare01">
+                    Add to Compare
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="cbt_blc">
+        <div class="center_block">
+            <div class="ctop_blc">
+                <div class="ctl_blc">
+                    <span>{{ pkgData.packageDetail.duration - 1 }}N/{{
+                        pkgData.packageDetail.duration }}D</span>
+                    <span
+                        v-if="(pkgData.isCustomizedHolidaysPkg == true && pkgData.packageDetail.pkgSubtypeId.pkgSubtypeName == 'GIT') || pkgData.packageDetail.pkgSubtypeId.pkgSubtypeName != 'GIT'">Customized
+                        Tour</span>
+                    <span
+                        v-if="pkgData.isCustomizedHolidaysPkg == false && pkgData.packageDetail.pkgSubtypeId.pkgSubtypeName == 'GIT'">Group
+                        Tour</span>
+                    <!-- <span v-if="onBehalf !== 'true'">{{ getTourType(selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) }}</span> -->
+                    <span v-if="onBehalf !== 'true'">{{ getTourType(tourTypeFilterValue.length > 0 ?
+                        parseInt(tourTypeFilterValue[tourTypeFilterValue.length - 1]) :
+                        pkgData.minimumPricePackageClassId) }}</span>
+                    <!-- <select class="tour-type-select"
+                            :value="selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId"
+                            @change="changeTourType(pkgData, $event)">
+                        <option v-if="pkgData.packageDetail.isPackageClassStandard == 'Y'" value="0">Standard</option>
+                        <option v-if="pkgData.packageDetail.isPackageClassDelux == 'Y'" value="1">Value</option>
+                        <option v-if="pkgData.packageDetail.isPackageClassPremium == 'Y'" value="2">Preminum</option>
+                    </select> -->
+                </div>
+                <div class="ratings" v-if="pkgData.packageDetail.rating && onBehalf !== 'true'">
+                    <span class="star"><img src="/images/tcHolidays/star.svg" alt="" /></span>
+                    <span>{{pkgData.packageDetail.rating}}</span>
+                    <span
+                        v-if="pkgData.packageDetail.noOfCustomers">({{formatNumber(pkgData.packageDetail.noOfCustomers)}})</span>
+                </div>
+                <div class="select_wrapper" v-if="onBehalf === 'true'">
+                    <select class="form-select onBehalf-select" :value="getOnBehalfSelectValue(pkgData)"
+                        :class="((pkgData.packageDetail.isPackageClassStandard == 'Y' ? 1 : 0) + (pkgData.packageDetail.isPackageClassDelux == 'Y' ? 1 : 0) + (pkgData.packageDetail.isPackageClassPremium == 'Y' ? 1 : 0) === 1 ? 'single-option' : '')"
+                        @change="changeTourType(pkgData, $event)" required>
+                        <option v-if="pkgData.packageDetail.isPackageClassStandard == 'Y'" value="0">
+                            Standard
+                        </option>
+                        <option v-if="pkgData.packageDetail.isPackageClassDelux == 'Y'" value="1">
+                            Value
+                        </option>
+                        <option v-if="pkgData.packageDetail.isPackageClassPremium == 'Y'" value="2">
+                            Premium
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="ccntr_blc">
+                <h6 :title="pkgData.packageDetail.pkgName">
+                    {{ pkgData.packageDetail.pkgName }}
+                </h6>
+
+                <!-- Desktop View -->
+                <div class="ccbtm_blc d-none d-md-flex">
+                    <span v-for="(timeline, index) in pkgData.packageDetail.tcilHolidayTimelineCollection.slice(0, 2)"
+                        :key="index">
+                        <span>{{ timeline.noOfNights }}N {{ timeline.cityCode.cityName }}</span>
+                        <span
+                            v-if="index !== pkgData.packageDetail.tcilHolidayTimelineCollection.slice(0, 2).length - 1"
+                            class="dot"></span>
+                    </span>
+                    <span v-if="pkgData.packageDetail.tcilHolidayTimelineCollection.length > 2">
+                        <a data-bs-toggle="tooltip" data-bs-placement="auto"
+                            :title="getTimelineTitle(pkgData.packageDetail.tcilHolidayTimelineCollection)">
+                            +{{ pkgData.packageDetail.tcilHolidayTimelineCollection.length - 2 }}
+                        </a>
+                    </span>
+                </div>
+
+                <!-- Mobile View -->
+                <div class="ccbtm_blc d-flex d-md-none">
+                    <span v-for="(timeline, index) in pkgData.packageDetail.tcilHolidayTimelineCollection"
+                        :key="'mobile-' + index">
+                        <span>{{ timeline.noOfNights }}N {{ timeline.cityCode.cityName }}</span>
+                        <span v-if="index !== pkgData.packageDetail.tcilHolidayTimelineCollection.length - 1"
+                            class="dot"></span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="cbtm_blc">
+                <div class="cbtm_inr">
+                    <span v-if="pkgData.packageDetail.isFlightIncluded == 'Y'"
+                        @click="getSrpData(pkgData.packageDetail.packageId)"
+                        :class="(pkgData.packageDetail.holidayPlusSubType == 2 || usingJDPrice(pkgData)) ? 'optional' : ''"
+                        data-bs-toggle="modal" :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId"
+                        data-tab="Flights">
+                        <span
+                            v-if="pkgData.packageDetail.holidayPlusSubType == 2 || usingJDPrice(pkgData)">Optional</span>
+                        <img src="/images/tcHolidays/srp/flights.svg" alt="" />
+                        Flights
+                    </span>
+                    <span v-if="isAccommodationIncluded(pkgData)" @click="getSrpData(pkgData.packageDetail.packageId)"
+                        data-bs-toggle="modal" :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId"
+                        data-tab="hotels">
+                        <img src="/images/tcHolidays/srp/hotel.svg" alt="" />
+                        Hotels
+                    </span>
+                    <span v-if="isSightseeingIncluded(pkgData)" @click="getSrpData(pkgData.packageDetail.packageId)"
+                        data-bs-toggle="modal" :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId"
+                        data-tab="sightseeing">
+                        <img src="/images/tcHolidays/srp/camera.svg" alt="" />
+                        Sightseeing
+                    </span>
+                    <span v-if="isVisaIncluded(pkgData)" @click="getSrpData(pkgData.packageDetail.packageId)"
+                        data-bs-toggle="modal" :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId"
+                        data-tab="visa2">
+                        <img src="/images/tcHolidays/srp/visa.svg" alt="" />
+                        Visa
+                    </span>
+                    <span v-if="isMealIncluded(pkgData)" @click="getSrpData(pkgData.packageDetail.packageId)"
+                        data-bs-toggle="modal" :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId"
+                        data-tab="meal">
+                        <img src="/images/tcHolidays/srp/meal.svg" alt="" />
+                        Meal
+                    </span>
+                    <span v-if="pkgData.packageDetail.isTourManagerIncluded == 'Y'"
+                        @click="getSrpData(pkgData.packageDetail.packageId)" data-bs-toggle="modal"
+                        :data-bs-target="'#optionalModal-' + pkgData.packageDetail.packageId" data-tab="tour-manager">
+                        <img src="/images/tcHolidays/srp/tourist.svg" alt="" />
+                        Tour Manager
+                    </span>
+                </div>
+                <div class="brdr_dotted"></div>
+            </div>
+        </div>
+
+        <div class="bottom_block">
+            <div class="fair_blc">
+                <div class="btf_blc">
+                    <span class="price" v-if="getStrikeoutPrice(pkgData)"><span class="rupeeSign"></span>{{
+                        formatCurrency(getStrikeoutPrice(pkgData)) }}</span>
+                    <span class="discount" v-if="getDiscount(pkgData)">{{ getDiscount(pkgData) }}% OFF</span>
+                </div>
+                <h5>
+                    <span class="rupeeSign"></span>{{ formatPrice(getCurrentPrice(pkgData)) }}
+                    <span class="price_tag">Starting price per adult</span>
+                </h5>
+            </div>
+            <button v-show="pkgData.packageDetail.srpAction === 'Y'"
+                @click="bookPkg(pkgData.packageDetail.packageId, pkgData.minimumPricePackageClassId, pkgData.packageDetail.pkgSubtypeId.pkgTypeId, pkgData.packageDetail.pkgName, pkgData.packageDetail)"
+                class="btn btn_primary">
+                Book Online
+            </button>
+
+            <button v-if="pkgData.packageDetail.srpAction === 'N'"
+                @click="bookPkg(pkgData.packageDetail.packageId, pkgData.minimumPricePackageClassId, pkgData.packageDetail.pkgSubtypeId.pkgTypeId, pkgData.packageDetail.pkgName, pkgData.packageDetail)"
+                class="btn btn_primary">
+                View Details
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- Optional Modal -->
+<div class="modal fade optional_modal" :id="'optionalModal-' + pkgData.packageDetail.packageId" tabindex="-1"
+    :aria-labelledby="'optionalModalLabel-' + pkgData.packageDetail.packageId" aria-hidden="true"
+    v-if="onBehalf === 'true'">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <ul class="nav nav-tabs" :id="'myTab-' + pkgData.packageDetail.packageId" role="tablist">
+                    <li class="nav-item" role="presentation" v-if="pkgData.packageDetail.isFlightIncluded == 'Y'">
+                        <button class="nav-link active" :id="'flights-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#flights-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'flights-' + pkgData.packageDetail.packageId"
+                            aria-selected="true">
+                            <span class="optional">
+                                <span class="text">Optional</span>
+                                <img src="/images/tcHolidays/srp/flights.svg" alt="" />
+                            </span>
+                            Flights
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation" v-if="isAccommodationIncluded(pkgData)">
+                        <button class="nav-link" :id="'hotels-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#hotels-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'hotels-' + pkgData.packageDetail.packageId"
+                            aria-selected="false">
+                            <span><img src="/images/tcHolidays/srp/hotel.svg" alt="" /></span>
+                            Hotels
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation" v-if="isSightseeingIncluded(pkgData)">
+                        <button class="nav-link" :id="'sightseeing-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#sightseeing-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'sightseeing-' + pkgData.packageDetail.packageId"
+                            aria-selected="false">
+                            <span><img src="/images/tcHolidays/srp/camera.svg" alt="" /></span>
+                            Sightseeing
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation" v-if="isVisaIncluded(pkgData)">
+                        <button class="nav-link" :id="'visa2-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#visa2-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'visa2-' + pkgData.packageDetail.packageId"
+                            aria-selected="false">
+                            <span><img src="/images/tcHolidays/srp/visa.svg" alt="" /></span>
+                            Visa
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation" v-if="isMealIncluded(pkgData)">
+                        <button class="nav-link" :id="'meal-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#meal-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'meal-' + pkgData.packageDetail.packageId"
+                            aria-selected="false">
+                            <span><img src="/images/tcHolidays/srp/meal.svg" alt="" /></span>
+                            Meal
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation" v-if="pkgData.packageDetail.isTourManagerIncluded == 'Y'">
+                        <button class="nav-link" :id="'tour-manager-tab-' + pkgData.packageDetail.packageId"
+                            data-bs-toggle="tab" :data-bs-target="'#tour-manager-' + pkgData.packageDetail.packageId"
+                            type="button" role="tab" :aria-controls="'tour-manager-' + pkgData.packageDetail.packageId"
+                            aria-selected="false">
+                            <span><img src="/images/tcHolidays/srp/tourist.svg" alt="" /></span>
+                            Tour Manager
+                        </button>
+                    </li>
+                </ul>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <img src="/images/tcHolidays/srp/x.svg" alt="" />
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tab-content" :id="'myTabContent-' + pkgData.packageDetail.packageId">
+                    <%-- flights --%>
+                        <div class="tab-pane fade show active" :id="'flights-' + pkgData.packageDetail.packageId"
+                            role="tabpanel" :aria-labelledby="'flights-tab-' + pkgData.packageDetail.packageId">
+                            <div class="content_block">
+                                <div class="inr_content flights-list">
+                                    <%-- <span v-html="pkgData?.packageDetail?.flightDefaultMsg"></span> --%>
+                                        <!-- Case 1: isFlightDefaultMsg === 'Y' -->
+                                        <p v-if="pkgData.packageDetail.isFlightDefaultMsg === 'Y'"
+                                            v-html="pkgData.packageDetail.flightDefaultMsg"></p>
+
+                                        <!-- Case 2: isFlightDefaultMsg === 'N' and flight is optional -->
+                                        <p
+                                            v-else-if="pkgData.packageDetail.isFlightDefaultMsg === 'N' && (pkgData.packageDetail.holidayPlusSubType == 2 || usingJDPrice(pkgData))">
+                                            Option to add flights available in this package in further steps
+                                        </p>
+
+                                        <!-- Case 3: isFlightDefaultMsg === 'N' and flight is NOT optional -->
+                                        <p v-else>
+                                            Roundtrip Flights are included as per user’s selection post price
+                                            calculation.
+                                        </p>
+                                </div>
+                            </div>
+                        </div>
+                        <%-- hotels --%>
+                            <div class="tab-pane fade" :id="'hotels-' + pkgData.packageDetail.packageId" role="tabpanel"
+                                :aria-labelledby="'hotels-tab-' + pkgData.packageDetail.packageId">
+                                <div class="content_block">
+                                    <div class="inr_content hotels-list"
+                                        v-if="srpData && srpData.packageId === pkgData.packageDetail.packageId">
+                                        <%-- <span v-html=""></span> --%>
+                                            <!-- Accommodation: category default vs detailed list -->
+                                            <div
+                                                v-if="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).some(c => c.type === 'Accomodation' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y')">
+                                                <li class="tour_inclusive_content_li">
+                                                    <div class="hotel_middle_data col-lg-7">
+                                                        <div class="hotel_new_text_tc"
+                                                            v-html="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).find(c => c.type === 'Accomodation' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y').typeDefaultMsg">
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </div>
+                                            <div v-else>
+                                                <li class="tour_inclusive_content_li"
+                                                    v-for="acc in (srpData.tcilHolidayAccomodationCollection || []).filter(a => a.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId))"
+                                                    :key="acc.accomodationId">
+                                                    <div class="col-place col-lg-2 text-capitalize">
+                                                        {{ acc.accomodationHotelId?.city ||
+                                                        acc.accomodationHotelId?.location || 'Stay' }}
+                                                    </div>
+                                                    <div class="hotel_middle_data col-lg-7 text-capitalize">
+                                                        {{ acc.accomodationHotelId?.hotelName || 'Hotel' }}
+                                                        <div class="start_data_mobile_tc visible-xs"
+                                                            v-if="acc.accomodationHotelId?.starRating">
+                                                            <span v-for="n in acc.accomodationHotelId.starRating"
+                                                                :key="n" class="tc-full-star"></span>
+                                                            <span v-for="n in (5 - acc.accomodationHotelId.starRating)"
+                                                                :key="'b'+n" class="tc-blank-star"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-rating col-lg-2 hidden-xs"
+                                                        v-if="acc.accomodationHotelId?.starRating">
+                                                        <span v-for="n in acc.accomodationHotelId.starRating"
+                                                            :key="'f'+n" class="tc-full-star"></span>
+                                                        <span v-for="n in (5 - acc.accomodationHotelId.starRating)"
+                                                            :key="'fb'+n" class="tc-blank-star"></span>
+                                                    </div>
+                                                    <div class="col-rating col-lg-2 hidden-xs" v-else></div>
+                                                    <div class="col-nights col-lg-1 text-right">{{ acc.noOfNights }}
+                                                        night<span v-if="acc.noOfNights>1">s</span></div>
+                                                </li>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <%-- sightseeing --%>
+                                <div class="tab-pane fade" :id="'sightseeing-' + pkgData.packageDetail.packageId"
+                                    role="tabpanel"
+                                    :aria-labelledby="'sightseeing-tab-' + pkgData.packageDetail.packageId">
+                                    <div class="content_block">
+                                        <div class="inr_content sightseeing-list">
+                                            <%-- <span v-html=""></span> --%>
+                                                <div
+                                                    v-if="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).some(c => c.type === 'Sightseeing' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y')">
+                                                    <li class="tour_inclusive_content_li">
+                                                        <div class="hotel_new_text_tc"
+                                                            v-html="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).find(c => c.type === 'Sightseeing' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y').typeDefaultMsg">
+                                                        </div>
+                                                    </li>
+                                                </div>
+                                                <div v-else>
+                                                    <li class="tour_inclusive_content_li"
+                                                        v-for="sightseeing in (srpData.tcilHolidaySightseeingCollection || []).filter(v => v.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId))"
+                                                        :key="sightseeing.holidaySightseeingId">
+                                                        <div class="hotel_new_text_tc"
+                                                            v-if="sightseeing.sightseeingDescription"
+                                                            v-html="sightseeing.sightseeingDescription"></div>
+                                                    </li>
+                                                </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <%-- visa --%>
+                                    <div class="tab-pane fade" :id="'visa2-' + pkgData.packageDetail.packageId"
+                                        role="tabpanel"
+                                        :aria-labelledby="'visa2-tab-' + pkgData.packageDetail.packageId">
+                                        <div class="content_block">
+                                            <div class="inr_content visa-section">
+                                                <%-- <span v-html=""></span> --%>
+                                                    <div
+                                                        v-if="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).some(c => c.type === 'Visa' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y')">
+                                                        <li class="tour_inclusive_content_li">
+                                                            <div class="hotel_new_text_tc"
+                                                                v-html="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).find(c => c.type === 'Visa' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y').typeDefaultMsg">
+                                                            </div>
+                                                        </li>
+                                                    </div>
+                                                    <div v-else>
+                                                        <li class="tour_inclusive_content_li"
+                                                            v-for="visa in (srpData.tcilHolidayVisaCollection || []).filter(v => v.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId))"
+                                                            :key="visa.holidayVisaId">
+                                                            <div class="hotel_new_text_tc" v-if="visa.visaDescription"
+                                                                v-html="visa.visaDescription"></div>
+                                                        </li>
+                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <%-- meal --%>
+                                        <div class="tab-pane fade" :id="'meal-' + pkgData.packageDetail.packageId"
+                                            role="tabpanel"
+                                            :aria-labelledby="'meal-tab-' + pkgData.packageDetail.packageId">
+                                            <div class="content_block">
+                                                <div class="inr_content meals-section">
+                                                    <%-- <span v-html=""></span> --%>
+                                                        <div
+                                                            v-if="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).some(c => c.type === 'Meal' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y')">
+                                                            <li class="tour_inclusive_content_li">
+                                                                <div class="hotel_new_text_tc"
+                                                                    v-html="(pkgData.packageDetail.tcilHolidayCategoryCollection || []).find(c => c.type === 'Meal' && c.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId) && c.isTypeDefaultMsg === 'Y').typeDefaultMsg">
+                                                                </div>
+                                                            </li>
+                                                        </div>
+                                                        <div v-else>
+                                                            <li class="tour_inclusive_content_li"
+                                                                v-for="meal in (srpData.tcilHolidayMealCollection || []).filter(v => v.packageClassId == (selectedTourTypes[pkgData.packageDetail.packageId] !== undefined ? selectedTourTypes[pkgData.packageDetail.packageId] : pkgData.minimumPricePackageClassId))"
+                                                                :key="meal.holidayMealId">
+                                                                <div class="hotel_new_text_tc"
+                                                                    v-if="meal.mealDescription" v-html="meal.meal">
+                                                                </div>
+                                                            </li>
+                                                        </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <%-- tour manager --%>
+                                            <div class="tab-pane fade"
+                                                :id="'tour-manager-' + pkgData.packageDetail.packageId" role="tabpanel"
+                                                :aria-labelledby="'tour-manager-tab-' + pkgData.packageDetail.packageId">
+                                                <div class="content_block">
+                                                    <div class="inr_content tour-manager-section">
+                                                        <%-- <span v-html=""></span> --%>
+                                                            <p v-if="pkgData.packageDetail.tourManagerDescription"
+                                                                v-html="pkgData.packageDetail.tourManagerDescription">
+                                                            </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

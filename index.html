@@ -1,100 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Offers</title>
-  <title>Offers</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Owl Carousel 2 CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
-  <!-- Site CSS -->
-  <link rel="stylesheet" href="assets/css/styles.css">
-</head>
-<body>
+    <%@ page import="com.sotc.in.astra.cmssecurity.seo.Seo" %>
+    <%@ page import="com.sotc.in.astra.cmssecurity.seo.SeoDao" %>
 
-  <!-- Main Banner Parallax Carousel (Static HTML with <picture> and fallback) -->
-  <section class="banner-carousel">
-    <div class="owl-carousel owl-theme">
-      <!-- Banner 1 -->
-      <div class="banner-item" aria-label="Banner 1" role="group">
-        <div class="banner-bg p-0 position-relative">
-          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
-            <picture class="responsive-image w-100 h-100 d-block">
-              <source media="(min-width: 768px)" srcset="assets/images/banner1-desktop.webp" type="image/webp">
-              <source media="(max-width: 767px)" srcset="assets/images/banner1-mobile.webp" type="image/webp">
-              <source media="(min-width: 768px)" srcset="assets/images/banner1-desktop.jpg" type="image/jpeg">
-              <source media="(max-width: 767px)" srcset="assets/images/banner1-mobile.jpg" type="image/jpeg">
-              <img src="assets/images/banner1-desktop.jpg" alt="Offers unite us all!" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Offers unite us all!</h2><p>Up to ₹6,000 off on your favourite bank.</p></div>');">
-            </picture>
+    <%@ page buffer="none" session="false" trimDirectiveWhitespaces="true" %>
+    <%@ taglib prefix="cms" uri="http://www.opencms.org/taglib/cms" %>
+    <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+    <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+    <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-            <div class="banner-content text-white">
-              <h1 class="display-5 fw-bold mb-3">Offers unite us all!</h1>
-              <div class="lead mb-2">Up to ₹6,000 off on your favourite bank.</div>
-              <div class="mb-3">Extra Reward Points</div>
-              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
-              <div class="small mt-2">T&amp;C Apply</div>
-            </div>
-          </a>
+    <fmt:setLocale value="${cms.locale}" />
+    <c:set var="uri" value="${cms.requestContext.uri}" />
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <cms:include file="../common/head.jsp" />
+        <cms:enable-ade />
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta name="description" content="Your description here">
+        <meta name="keywords" content="Bootstrap, Owl Carousel, Responsive">
+        <meta name="author" content="Your Name">
+        <title>Offers</title>
+        <cms:include file="../common/commonCssAndLibCss.jsp" />
+        <link rel="stylesheet" type="text/css" href="/css/offers/offers.css?version=0.01">
+    </head>
+
+    <body class="offer_page">
+
+        <cms:include file="../common/gtmBody.jsp" />
+
+        <div id="header">
+            <cms:container name="header-section" type="full" maxElements="1" />
         </div>
-      </div>
-      <!-- Banner 2 -->
-      <div class="banner-item" aria-label="Banner 2" role="group">
-        <div class="banner-bg p-0 position-relative">
-          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
-            <picture class="responsive-image w-100 h-100 d-block">
-              <source media="(min-width: 768px)" srcset="assets/images/banner2-desktop.webp" type="image/webp">
-              <source media="(max-width: 767px)" srcset="assets/images/banner2-mobile.webp" type="image/webp">
-              <source media="(min-width: 768px)" srcset="assets/images/banner2-desktop.jpg" type="image/jpeg">
-              <source media="(max-width: 767px)" srcset="assets/images/banner2-mobile.jpg" type="image/jpeg">
-              <img src="assets/images/banner2-desktop.jpg" alt="Travel &amp; Save Big!" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Travel &amp; Save Big!</h2><p>Book now and get exclusive deals.</p></div>');">
-            </picture>
 
-            <div class="banner-content text-white">
-              <h1 class="display-5 fw-bold mb-3">Travel &amp; Save Big!</h1>
-              <div class="lead mb-2">Book now and get exclusive deals.</div>
-              <div class="mb-3">Extra Reward Points</div>
-              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
-              <div class="small mt-2">T&amp;C Apply</div>
-            </div>
-          </a>
-        </div>
-      </div>
-      <!-- Banner 3 (No image fallback) -->
-      <div class="banner-item" aria-label="Banner 3" role="group">
-        <div class="banner-bg p-0 position-relative">
-          <a href="#" target="_self" class="d-block w-100 h-100 position-relative">
-            <picture class="responsive-image w-100 h-100 d-block">
-              <source media="(min-width: 768px)" srcset="assets/images/banner3-desktop.webp" type="image/webp">
-              <source media="(max-width: 767px)" srcset="assets/images/banner3-mobile.webp" type="image/webp">
-              <source media="(min-width: 768px)" srcset="assets/images/banner3-desktop.jpg" type="image/jpeg">
-              <source media="(max-width: 767px)" srcset="assets/images/banner3-mobile.jpg" type="image/jpeg">
-              <img src="assets/images/banner3-desktop.jpg" alt="Special Festival Offer" class="img-fluid w-100 h-100 object-fit-cover" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'banner-caption\'><h2>Special Festival Offer</h2><p>Celebrate with extra savings!</p></div>');">
-            </picture>
+        <div class="main">
 
-            <div class="banner-content text-white d-flex flex-column align-items-center justify-content-center h-100">
-              <h1 class="display-5 fw-bold mb-3">Special Festival Offer</h1>
-              <div class="lead mb-2">Celebrate with extra savings!</div>
-              <div class="mb-3">Extra Reward Points</div>
-              <a href="#" class="btn btn-light btn-lg mb-2">Know More</a>
-              <div class="small mt-2">T&amp;C Apply</div>
+            <!-- ================= Banner Section Start ================= -->
+            <div class="banner_section">
+                <cms:include file="offer-chailed-jsps/Banner.jsp" />
             </div>
-          </a>
+            <!-- ================= Banner Section End ================= -->
+			
+			<!-- ================= Breadcrumb Section Start ================= -->
+<div class="SOTC_Container">
+            <div class="breadcrumb">
+            <a href="#">Home</a>
+            <span>›</span>
+            Offers
         </div>
-      </div>
-    </div>
-  </section>
-  <!-- jQuery (required for Owl Carousel) -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <!-- Owl Carousel 2 JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-  <!-- Vue 3 -->
-  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <!-- Banner Parallax JS -->
-  <script src="assets/js/banner.js"></script>
-  <!-- Site JS -->
-  <script src="assets/js/main.js"></script>
-</body>
-</html>
+        </div>
+<!-- ================= Breadcrumb Section End ================= -->
+
+
+            <!-- ================= Exclusive Holiday Offers Section Start ================= -->
+        <div class="Exclusive_Holiday_Offers_section">
+            <cms:include file="offer-chailed-jsps/Exclusive-Holiday-Offers.jsp" />
+        </div>
+        <!-- ================= Exclusive Holiday Offers Section End ================= -->
+
+        <!-- ================= Exclusive Holiday Offers Carousel Section Start ================= -->
+        <div class="Exclusive_Holiday_Offers_Carousel_section">
+            <cms:include file="offer-chailed-jsps/Exclusive-Holiday-Offers-carousal.jsp" />
+        </div>
+        <!-- ================= Exclusive Holiday Offers Carousel Section End ================= -->
+
+        <!-- ================= FAQ Section Start ================= -->
+        <div class="banner_section">
+            <cms:include file="offer-chailed-jsps/FAQ.jsp" />
+        </div>
+        <!-- ================= FAQ Section End ================= -->
+        </div>
+
+        <div id="footer_section">
+            <cms:container name="footer_section" type="full" maxElements="1" />
+        </div>
+
+        <cms:include file="../common/commonJsAndLibJs.jsp" />
+        <script type="text/javascript" src="/js/offers/offers.js?version=0.01"></script>
+        <script type="text/javascript" src="/js/holiday/holiday-home.js?version=1.0"></script>
+    </body>
+    </html>

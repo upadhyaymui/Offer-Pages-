@@ -1,0 +1,10 @@
+.SOTC_Container .offers-carousel .offer-sub.meta-row strong.ms-1 {
+    font-family: 'Poppins Medium';
+    font-size: 15px;
+    line-height: 100%;
+    color: #1E0001;
+}
+
+.SOTC_Container .offers-carousel .coupon-pill strong {
+    color: #D61920;
+}
