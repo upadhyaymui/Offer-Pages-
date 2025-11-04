@@ -1,4 +1,31 @@
 $(document).ready(function () {
+  $("#copyBtn").on("click", function () {
+    var code = $("#offerCode").text();
+    var $btn = $(this);
+    var $btnText = $btn.find(".btn-text");
+
+    function showCopySuccess() {
+      var $msg = $("#copyMsg");
+      $msg.removeClass("d-none").text("Code copied!");
+      $btn.prop("disabled", true);
+      $btnText.text("Copied");
+      $btn.css("background-color", "#6c757d");
+      setTimeout(function () {
+        $msg.addClass("d-none");
+      }, 5000);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(showCopySuccess);
+    } else {
+      // Fallback using textarea
+      var $temp = $("<textarea>").val(code).appendTo("body").select();
+      document.execCommand("copy");
+      $temp.remove();
+      showCopySuccess();
+    }
+  });
+
   /* =======================
        1. Banner Carousel
   ======================= */
@@ -35,7 +62,7 @@ $(document).ready(function () {
       '<i class="fas fa-chevron-right"></i>',
     ],
     responsive: {
-      0: { items: 1, margin: 16,nav:false },
+      0: { items: 1, margin: 16, nav: false },
       576: { items: 2 },
       768: { items: 3 },
       1200: { items: 4 },
